@@ -168,8 +168,7 @@ Prefer data/config edits over hard-coded page edits:
   entries.
 - `src/content/skills.ts` owns grouped skill taxonomy.
 
-Set `resumeUrl` in `src/content/personal.ts` to show a resume link when a
-publicly shareable file is available. The profile image is also configured there.
+The profile image is configured in `src/content/personal.ts`.
 
 The optional DEV section is disabled by default. Set `showBlog` to enable it.
 Builds use `src/content/devto-fallback.json` if DEV is unavailable. The browser

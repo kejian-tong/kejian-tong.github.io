@@ -91,11 +91,6 @@ export default function HeroSection() {
             >
               Start a conversation
             </Link>
-            {personalData.resumeUrl && (
-              <a href={personalData.resumeUrl} className="rounded-full border border-line/30 px-6 py-3 text-sm font-semibold text-ink hover:underline">
-                View resume
-              </a>
-            )}
           </motion.div>
           <motion.ul data-motion=""
             className="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3"

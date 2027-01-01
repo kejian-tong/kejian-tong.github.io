@@ -13,3 +13,10 @@ test("profile and project sources are reachable from the homepage", async ({ pag
   await expect(page.getByRole("article").getByRole("link", { name: "Source on GitHub" }))
     .toHaveAttribute("href", /github\.com/);
 });
+
+test("portfolio pages do not offer resume links", async ({ page }) => {
+  for (const path of ["/", "/kejian-tong", "/projects/twinder"]) {
+    await page.goto(path);
+    await expect(page.getByRole("link", { name: /resume|curriculum vitae|\bCV\b/i })).toHaveCount(0);
+  }
+});

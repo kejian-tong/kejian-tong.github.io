@@ -8,7 +8,6 @@ export interface PersonalData {
   profileImage: string;
   email: string;
   location: string;
-  resumeUrl?: string;
   devUsername: string;
   // Feature flag to control rendering of the Writing/Blog section without deleting code
   showBlog?: boolean;

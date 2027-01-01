@@ -11,8 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Link the homepage to the canonical profile and render configured resume,
-  project and experience details.
+- Link the homepage to the canonical profile and render configured project
+  and experience details.
 - Validate DEV posts and cache entries before rendering.
 
 ### Changed
