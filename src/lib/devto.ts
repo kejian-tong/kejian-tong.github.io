@@ -55,7 +55,8 @@ export function readBlogCache(raw: string | null, now = Date.now()): BlogPost[] 
     if (!cache || typeof cache.savedAt !== "number" || !Number.isFinite(cache.savedAt) ||
         cache.savedAt > now || now - cache.savedAt >= BLOG_CACHE_TTL ||
         !Array.isArray(cache.posts)) return null;
-    return parseBlogPosts(cache.posts);
+    const posts = parseBlogPosts(cache.posts);
+    return cache.posts.length > 0 && posts.length === 0 ? null : posts;
   } catch {
     return null;
   }
@@ -69,5 +70,7 @@ export async function fetchBlogPosts(username: string, signal: AbortSignal): Pro
   if (!response.ok) throw new Error(`DEV request failed (${response.status})`);
   const value: unknown = await response.json();
   if (!Array.isArray(value)) throw new Error("Invalid DEV response");
-  return parseBlogPosts(value);
+  const posts = parseBlogPosts(value);
+  if (value.length > 0 && posts.length === 0) throw new Error("Invalid DEV posts");
+  return posts;
 }

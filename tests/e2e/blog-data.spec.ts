@@ -26,4 +26,6 @@ test("DEV cache expires and rejects invalid or future timestamps", () => {
   expect(readBlogCache(cache(now - BLOG_CACHE_TTL), now)).toBeNull();
   expect(readBlogCache(cache(now + 1), now)).toBeNull();
   expect(readBlogCache("{", now)).toBeNull();
+  expect(readBlogCache(JSON.stringify({ savedAt: now, posts: [{ invalid: true }] }), now)).toBeNull();
+  expect(readBlogCache(JSON.stringify({ savedAt: now, posts: [] }), now)).toEqual([]);
 });
