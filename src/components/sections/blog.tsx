@@ -130,11 +130,11 @@ export default function BlogSection({
       </FadeInView>
       {loading ? (
         <FadeInView>
-          <p className="mt-6 text-sm text-white/60">Loading posts…</p>
+          <p className="mt-6 text-sm text-ink/60">Loading posts…</p>
         </FadeInView>
       ) : posts.length === 0 ? (
         <FadeInView>
-          <p className="mt-6 text-sm text-white/60">
+          <p className="mt-6 text-sm text-ink/60">
             No recent posts found. Follow me on DEV to catch updates.
           </p>
         </FadeInView>
@@ -151,7 +151,7 @@ export default function BlogSection({
                 delay: index * 0.1,
                 ease: "easeOut",
               }}
-              className="group overflow-hidden rounded-3xl border border-white/10 bg-black/30"
+              className="group overflow-hidden rounded-3xl border border-line/10 bg-panel/30"
             >
               <div className="relative h-40 w-full">
                 {post.cover_image ? (
@@ -163,18 +163,18 @@ export default function BlogSection({
                     className="object-cover transition duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-white/5 text-white/40">
+                  <div className="flex h-full w-full items-center justify-center bg-ink/5 text-ink/70">
                     No cover
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent" />
               </div>
               <div className="space-y-2 p-5">
-                <h3 className="line-clamp-2 text-base font-semibold text-white">
+                <h3 className="line-clamp-2 text-base font-semibold text-ink">
                   {post.title}
                 </h3>
                 {post.description ? (
-                  <p className="line-clamp-2 text-sm text-white/70">
+                  <p className="line-clamp-2 text-sm text-ink/70">
                     {post.description}
                   </p>
                 ) : null}
@@ -183,7 +183,7 @@ export default function BlogSection({
                     href={post.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-sm font-semibold text-white transition hover:text-slate-200"
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-ink transition hover:text-ink"
                   >
                     Read on DEV
                     <span className="transition group-hover:translate-x-0.5">

@@ -119,15 +119,15 @@ export default function KejianTongPage() {
 
       <article className="mx-auto max-w-4xl">
         {/* Breadcrumb Navigation */}
-        <nav className="mb-8 text-sm text-white/60" aria-label="Breadcrumb">
+        <nav className="mb-8 text-sm text-ink/60" aria-label="Breadcrumb">
           <ol className="flex items-center gap-2">
             <li>
-              <Link href="/" className="hover:text-white/80 transition-colors">
+              <Link href="/" className="hover:text-ink/80 transition-colors">
                 Home
               </Link>
             </li>
             <li>/</li>
-            <li aria-current="page" className="text-white/80">
+            <li aria-current="page" className="text-ink/80">
               Kejian Tong
             </li>
           </ol>
@@ -135,10 +135,10 @@ export default function KejianTongPage() {
 
         {/* Wikipedia-style heading */}
         <header className="mb-12">
-          <h1 className="font-display text-5xl font-bold text-white mb-4">
+          <h1 className="font-display text-5xl font-bold text-ink mb-4">
             Kejian Tong
           </h1>
-          <p className="text-xl text-white/80 leading-relaxed">
+          <p className="text-xl text-ink/80 leading-relaxed">
             <strong>Kejian Tong</strong> is a software engineer and AI
             researcher specializing in artificial intelligence, machine
             learning, deep learning, and natural language processing.
@@ -149,14 +149,14 @@ export default function KejianTongPage() {
         <div className="prose prose-invert max-w-none space-y-8">
           {/* Biography */}
           <section>
-            <p className="text-white/70 leading-relaxed">
+            <p className="text-ink/70 leading-relaxed">
               He earned his Master of Science in Computer Science from
               Northeastern University and has published peer-reviewed research
               in IEEE and international conferences. His work focuses on
               intelligent systems, cloud-based AI architectures, and large-scale
               distributed machine learning systems.
             </p>
-            <p className="text-white/70 leading-relaxed mt-4">
+            <p className="text-ink/70 leading-relaxed mt-4">
               Kejian Tong currently works as a Software Engineer in the United
               States and actively contributes to academic research, open-source
               projects, and applied AI engineering.
@@ -164,13 +164,13 @@ export default function KejianTongPage() {
           </section>
 
           {/* Education */}
-          <section className="rounded-3xl border border-white/10 bg-black/30 p-8 backdrop-blur">
-            <h2 className="font-display text-2xl font-bold text-white">
+          <section className="rounded-3xl border border-line/10 bg-panel/30 p-8 backdrop-blur">
+            <h2 className="font-display text-2xl font-bold text-ink">
               Education
             </h2>
-            <ul className="space-y-2 text-white/70">
+            <ul className="space-y-2 text-ink/70">
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <span>
                   Master of Science in Computer Science, Northeastern University
                 </span>
@@ -179,14 +179,14 @@ export default function KejianTongPage() {
           </section>
 
           {/* Experience */}
-          <section className="rounded-3xl border border-white/10 bg-black/30 p-8 backdrop-blur">
-            <h2 className="font-display text-2xl font-bold text-white">
+          <section className="rounded-3xl border border-line/10 bg-panel/30 p-8 backdrop-blur">
+            <h2 className="font-display text-2xl font-bold text-ink">
               Experience
             </h2>
-            <ul className="mt-4 space-y-2 text-white/70">
+            <ul className="mt-4 space-y-2 text-ink/70">
               {experiences.map((exp) => (
                 <li key={exp.id} className="flex items-start gap-2">
-                  <span className="text-white/50">–</span>
+                  <span className="text-ink/70">–</span>
                   <span>
                     {exp.title}, {exp.organization}
                     {exp.location ? ` — ${exp.location}` : ""}
@@ -197,80 +197,80 @@ export default function KejianTongPage() {
           </section>
 
           {/* Research Interests */}
-          <section className="rounded-3xl border border-white/10 bg-black/30 p-8 backdrop-blur">
-            <h2 className="font-display text-2xl font-bold text-white">
+          <section className="rounded-3xl border border-line/10 bg-panel/30 p-8 backdrop-blur">
+            <h2 className="font-display text-2xl font-bold text-ink">
               Research Interests
             </h2>
-            <ul className="space-y-2 text-white/70">
+            <ul className="space-y-2 text-ink/70">
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <span>Artificial Intelligence</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <span>Machine Learning</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <span>Deep Learning</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <span>Natural Language Processing</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <span>Large Language Models (LLM)</span>
               </li>
             </ul>
           </section>
 
           {/* Publications & Research */}
-          <section className="rounded-3xl border border-white/10 bg-black/30 p-8 backdrop-blur">
-            <h2 className="font-display text-2xl font-bold text-white">
+          <section className="rounded-3xl border border-line/10 bg-panel/30 p-8 backdrop-blur">
+            <h2 className="font-display text-2xl font-bold text-ink">
               Publications &amp; Research
             </h2>
-            <ul className="space-y-2 text-white/70">
+            <ul className="space-y-2 text-ink/70">
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <a
                   href="https://scholar.google.com/citations?user=JUGvC_oAAAAJ&hl=en"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-white"
+                  className="transition hover:text-ink"
                 >
                   Google Scholar
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <a
                   href="https://www.researchgate.net/profile/Kejian-Tong"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-white"
+                  className="transition hover:text-ink"
                 >
                   ResearchGate
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <a
                   href="https://orcid.org/0009-0002-5127-2711"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-white"
+                  className="transition hover:text-ink"
                 >
                   ORCID
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <a
                   href="https://arxiv.org/a/tong_k_1.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-white"
+                  className="transition hover:text-ink"
                 >
                   arXiv
                 </a>
@@ -279,36 +279,36 @@ export default function KejianTongPage() {
           </section>
 
           {/* Professional Profiles */}
-          <section className="rounded-3xl border border-white/10 bg-black/30 p-8 backdrop-blur">
-            <h2 className="font-display text-2xl font-bold text-white">
+          <section className="rounded-3xl border border-line/10 bg-panel/30 p-8 backdrop-blur">
+            <h2 className="font-display text-2xl font-bold text-ink">
               Professional Profiles
             </h2>
-            <ul className="space-y-2 text-white/70">
+            <ul className="space-y-2 text-ink/70">
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <a
                   href="https://www.linkedin.com/in/tongoliver/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-white"
+                  className="transition hover:text-ink"
                 >
                   LinkedIn
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
+                <span className="text-ink/70">–</span>
                 <a
                   href="https://github.com/kejian-tong"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition hover:text-white"
+                  className="transition hover:text-ink"
                 >
                   GitHub
                 </a>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-white/50">–</span>
-                <Link href="/" className="transition hover:text-white">
+                <span className="text-ink/70">–</span>
+                <Link href="/" className="transition hover:text-ink">
                   Personal Website
                 </Link>
               </li>
@@ -317,10 +317,10 @@ export default function KejianTongPage() {
         </div>
 
         {/* Back to home */}
-        <footer className="mt-16 pt-8 border-t border-white/10">
+        <footer className="mt-16 pt-8 border-t border-line/10">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300 transition-colors"
+            className="inline-flex items-center gap-2 text-link hover:underline transition-colors"
           >
             ← Back to main site
           </Link>

@@ -29,15 +29,15 @@ export default function EducationSection() {
                 delay: index * 0.1,
                 ease: "easeOut",
               }}
-              className="rounded-2xl border border-white/10 bg-black/30 p-5"
+              className="rounded-2xl border border-line/10 bg-panel/30 p-5"
             >
-              <p className="text-base font-semibold text-white">{edu.title}</p>
-              <p className="mt-1 text-sm text-white/80">{edu.organization}</p>
+              <p className="text-base font-semibold text-ink">{edu.title}</p>
+              <p className="mt-1 text-sm text-ink/80">{edu.organization}</p>
               {detailLine ? (
-                <p className="mt-1 text-sm text-white/60">{detailLine}</p>
+                <p className="mt-1 text-sm text-ink/60">{detailLine}</p>
               ) : null}
               {edu.credential ? (
-                <p className="mt-2 text-sm text-white/70">{edu.credential}</p>
+                <p className="mt-2 text-sm text-ink/70">{edu.credential}</p>
               ) : null}
             </motion.li>
           );

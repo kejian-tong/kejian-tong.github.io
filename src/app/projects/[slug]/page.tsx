@@ -118,7 +118,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <p className="mt-8">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-blue-400 hover:text-blue-300"
+          className="inline-flex items-center gap-2 text-link hover:underline"
         >
           ← Back to projects
         </Link>

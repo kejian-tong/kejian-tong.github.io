@@ -32,7 +32,7 @@ export default function ProjectsSection() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
             whileHover={{ scale: 1.03, y: -2 }}
-            className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 transition-shadow hover:shadow-xl hover:shadow-blue-500/20"
+            className="group relative overflow-hidden rounded-3xl border border-line/10 bg-panel/30 transition-shadow hover:shadow-xl hover:shadow-blue-500/20"
           >
             <div className="relative h-44 w-full">
               <Image
@@ -46,13 +46,13 @@ export default function ProjectsSection() {
             </div>
             <div className="space-y-3 p-5">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-lg font-semibold text-white">
+                <h3 className="text-lg font-semibold text-ink">
                   {project.github ? (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition hover:text-slate-200 underline-offset-4 hover:underline"
+                      className="transition hover:text-ink underline-offset-4 hover:underline"
                     >
                       {project.title}
                     </a>
@@ -60,18 +60,18 @@ export default function ProjectsSection() {
                     project.title
                   )}
                 </h3>
-                <span className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/70">
+                <span className="rounded-full border border-line/10 bg-ink/5 px-2.5 py-1 text-xs text-ink/70">
                   {project.role}
                 </span>
               </div>
-              <p className="line-clamp-2 text-sm text-white/70">
+              <p className="line-clamp-2 text-sm text-ink/70">
                 {project.summary}
               </p>
               <ul className="mt-2 flex flex-wrap gap-2">
                 {project.tags.slice(0, 5).map((tag) => (
                   <li
                     key={tag}
-                    className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-white/70"
+                    className="rounded-full border border-line/10 bg-ink/5 px-2.5 py-1 text-xs text-ink/70"
                   >
                     {tag}
                   </li>
@@ -80,7 +80,7 @@ export default function ProjectsSection() {
               <div className="pt-2">
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-white transition hover:text-slate-200"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-ink transition hover:text-ink"
                 >
                   Case study
                   <span className="transition group-hover:translate-x-0.5">

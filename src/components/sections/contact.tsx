@@ -131,13 +131,13 @@ export default function ContactSection() {
         />
       </FadeInView>
       <FadeInView delay={0.2}>
-        <div className="mx-auto mt-8 max-w-2xl rounded-3xl border border-white/10 bg-black/30 p-6">
+        <div className="mx-auto mt-8 max-w-2xl rounded-3xl border border-line/10 bg-panel/30 p-6">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs font-semibold uppercase tracking-wide text-white/50"
+                  className="block text-xs font-semibold uppercase tracking-wide text-ink/70"
                 >
                   Your email
                 </label>
@@ -148,14 +148,14 @@ export default function ContactSection() {
                   required
                   value={form.email}
                   onChange={handleChange}
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder-white/40 outline-none focus:border-white/25"
+                  className="mt-1 w-full rounded-xl border border-line/10 bg-panel/40 px-3 py-2 text-sm text-ink placeholder-ink/70 outline-none focus:border-line/25"
                   placeholder="you@example.com"
                 />
               </div>
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs font-semibold uppercase tracking-wide text-white/50"
+                  className="block text-xs font-semibold uppercase tracking-wide text-ink/70"
                 >
                   Name
                 </label>
@@ -166,7 +166,7 @@ export default function ContactSection() {
                   required
                   value={form.name}
                   onChange={handleChange}
-                  className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder-white/40 outline-none focus:border-white/25"
+                  className="mt-1 w-full rounded-xl border border-line/10 bg-panel/40 px-3 py-2 text-sm text-ink placeholder-ink/70 outline-none focus:border-line/25"
                   placeholder="Your name"
                 />
               </div>
@@ -174,7 +174,7 @@ export default function ContactSection() {
             <div>
               <label
                 htmlFor="contact-title"
-                className="block text-xs font-semibold uppercase tracking-wide text-white/50"
+                className="block text-xs font-semibold uppercase tracking-wide text-ink/70"
               >
                 Title
               </label>
@@ -185,14 +185,14 @@ export default function ContactSection() {
                 required
                 value={form.title}
                 onChange={handleChange}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder-white/40 outline-none focus:border-white/25"
+                className="mt-1 w-full rounded-xl border border-line/10 bg-panel/40 px-3 py-2 text-sm text-ink placeholder-ink/70 outline-none focus:border-line/25"
                 placeholder="How can I help?"
               />
             </div>
             <div>
               <label
                 htmlFor="contact-message"
-                className="block text-xs font-semibold uppercase tracking-wide text-white/50"
+                className="block text-xs font-semibold uppercase tracking-wide text-ink/70"
               >
                 Message
               </label>
@@ -203,7 +203,7 @@ export default function ContactSection() {
                 value={form.message}
                 onChange={handleChange}
                 rows={5}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-sm text-white placeholder-white/40 outline-none focus:border-white/25"
+                className="mt-1 w-full rounded-xl border border-line/10 bg-panel/40 px-3 py-2 text-sm text-ink placeholder-ink/70 outline-none focus:border-line/25"
                 placeholder="Share a bit about your idea or opportunity..."
               />
             </div>
@@ -223,14 +223,14 @@ export default function ContactSection() {
                 type="submit"
                 disabled={submitting}
                 aria-busy={submitting}
-                className="rounded-full bg-white px-6 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 disabled:opacity-60"
+                className="rounded-full bg-action px-6 py-2 text-sm font-semibold text-action-foreground transition hover:bg-action/90 disabled:opacity-60"
               >
                 {submitting ? "Sending…" : "Send message"}
               </button>
               {!emailEnabled ? (
                 <a
                   href={`mailto:${contactsData.email}`}
-                  className="text-sm text-white/70 underline-offset-4 hover:text-white hover:underline"
+                  className="text-sm text-ink/70 underline-offset-4 hover:text-ink hover:underline"
                 >
                   Email me directly
                 </a>
@@ -245,7 +245,7 @@ export default function ContactSection() {
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-white/80 transition hover:text-white"
+                className="text-sm text-ink/80 transition hover:text-ink"
               >
                 {s.label}
               </Link>

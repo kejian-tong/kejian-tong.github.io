@@ -21,7 +21,7 @@ const Publications = () => {
           href="https://scholar.google.com/citations?user=JUGvC_oAAAAJ&hl=en"
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/10"
+          className="rounded-full border border-line/10 bg-ink/5 px-4 py-2 text-sm font-medium text-ink/90 transition hover:bg-ink/10"
         >
           See all publications on Google Scholar
         </a>
@@ -32,24 +32,24 @@ const Publications = () => {
           <FadeInView key={paper.href} delay={index * 0.06}>
             <motion.article
               whileHover={{ scale: 1.03, y: -4 }}
-              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-black/30 transition-shadow hover:shadow-xl hover:shadow-blue-500/20"
+              className="group relative overflow-hidden rounded-3xl border border-line/10 bg-panel/30 transition-shadow hover:shadow-xl hover:shadow-blue-500/20"
             >
               <div className="space-y-3 p-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-white">
+                  <h3 className="text-lg font-semibold text-ink">
                     <a
                       href={paper.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="transition hover:text-slate-200 underline-offset-4 hover:underline"
+                      className="transition hover:text-ink underline-offset-4 hover:underline"
                     >
                       {paper.title}
                     </a>
                   </h3>
                 </div>
 
-                <p className="text-sm text-white/70">{paper.authors}</p>
-                <p className="text-sm text-white/60 italic">
+                <p className="text-sm text-ink/70">{paper.authors}</p>
+                <p className="text-sm text-ink/60 italic">
                   {paper.publication}, {paper.year}
                 </p>
               </div>

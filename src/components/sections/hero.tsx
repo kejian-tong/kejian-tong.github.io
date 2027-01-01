@@ -36,7 +36,7 @@ const heroVariants = {
 
 export default function HeroSection() {
   return (
-    <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/10 via-white/5 to-transparent px-6 py-16 shadow-2xl shadow-blue-500/10 backdrop-blur-md sm:px-10">
+    <section className="relative overflow-hidden rounded-3xl border border-line/10 bg-gradient-to-br from-ink/10 via-ink/5 to-transparent px-6 py-16 shadow-2xl shadow-blue-500/10 backdrop-blur-md sm:px-10">
       {/* Animated background with floating gradients */}
       <AnimatedBackground />
 
@@ -48,27 +48,27 @@ export default function HeroSection() {
           variants={heroVariants}
         >
           <motion.span
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-1 text-xs font-medium uppercase tracking-[0.2em] text-white/70"
+            className="inline-flex items-center gap-2 rounded-full border border-line/10 bg-ink/10 px-4 py-1 text-xs font-medium uppercase tracking-[0.2em] text-ink/70"
             variants={heroVariants}
           >
             Hello, I’m {personalData.name}
           </motion.span>
           <motion.h1
-            className="text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-[3.3rem] lg:leading-[1.1]"
+            className="text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-[3.3rem] lg:leading-[1.1]"
             variants={heroVariants}
           >
             Software engineer crafting scalable services and memorable product
             experiences.
           </motion.h1>
           <motion.p
-            className="mt-4 text-base text-white/80"
+            className="mt-4 text-base text-ink/80"
             variants={heroVariants}
           >
             Software Engineer and AI Researcher focused on AI/ML, NLP, and large
             language models.
           </motion.p>
           <motion.p
-            className="max-w-xl text-base text-white/70 sm:text-lg"
+            className="max-w-xl text-base text-ink/70 sm:text-lg"
             variants={heroVariants}
           >
             {personalData.summary}
@@ -79,14 +79,14 @@ export default function HeroSection() {
           >
             <Link
               href="#projects"
-              className="group flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:bg-slate-100"
+              className="group flex items-center gap-2 rounded-full bg-action px-6 py-3 text-sm font-semibold text-action-foreground transition hover:bg-action/90"
             >
               Explore projects
               <span className="transition group-hover:translate-x-1">→</span>
             </Link>
             <Link
               href={`mailto:${contactsData.email}`}
-              className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:border-white hover:bg-white/10"
+              className="rounded-full border border-line/30 px-6 py-3 text-sm font-semibold text-ink transition hover:border-line hover:bg-ink/10"
             >
               Start a conversation
             </Link>
@@ -102,16 +102,16 @@ export default function HeroSection() {
                 initial="hidden"
                 animate="visible"
                 variants={heroVariants}
-                className="rounded-2xl border border-white/10 bg-black/30 p-4"
+                className="rounded-2xl border border-line/10 bg-panel/30 p-4"
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-white/50">
+                <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">
                   {stat.label}
                 </p>
-                <p className="mt-2 text-lg font-semibold text-white">
+                <p className="mt-2 text-lg font-semibold text-ink">
                   {stat.value}
                 </p>
                 {stat.helper ? (
-                  <p className="mt-1 text-sm text-white/60">{stat.helper}</p>
+                  <p className="mt-1 text-sm text-ink/60">{stat.helper}</p>
                 ) : null}
               </motion.li>
             ))}
@@ -124,13 +124,13 @@ export default function HeroSection() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <div className="relative h-80 w-80 overflow-hidden rounded-[2.5rem] border border-white/10 bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-slate-900/40 shadow-2xl shadow-blue-500/10">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-white/10 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-black/60 p-4 backdrop-blur">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
+          <div className="relative h-80 w-80 overflow-hidden rounded-[2.5rem] border border-line/10 bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-slate-900/40 shadow-2xl shadow-blue-500/10">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-ink/10 via-transparent to-transparent" />
+            <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-panel/60 p-4 backdrop-blur">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/70">
                 Highlights
               </p>
-              <ul className="mt-2 space-y-1 text-sm text-white/70">
+              <ul className="mt-2 space-y-1 text-sm text-ink/70">
                 {personalData.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-2">
                     <span className="mt-[6px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-teal-300" />
