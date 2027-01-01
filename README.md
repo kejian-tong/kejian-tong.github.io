@@ -144,7 +144,8 @@ Deployment is handled by GitHub Actions:
 - GitHub Pages should be configured with
   **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
 
-Both workflows use Ubuntu 24.04 to keep Playwright browser dependency installation reproducible.
+Both workflows audit dependencies and use Ubuntu 24.04 for Playwright. The
+Quality workflow uses test-only EmailJS configuration and intercepts delivery.
 
 After the deploy workflow completes, the production site is available at
 <https://kejian-tong.github.io/>.
@@ -166,6 +167,12 @@ Prefer data/config edits over hard-coded page edits:
 - `src/content/experience.ts` owns historical and current work experience
   entries.
 - `src/content/skills.ts` owns grouped skill taxonomy.
+
+The profile image is configured in `src/content/personal.ts`.
+
+The optional DEV section is disabled by default. Set `showBlog` to enable it.
+Builds use `src/content/devto-fallback.json` if DEV is unavailable. The browser
+refreshes posts and caches successful responses for one hour.
 
 The footer and shared metadata intentionally use `siteConfig` and derived
 content modules. Do not reintroduce duplicated current-location strings in page

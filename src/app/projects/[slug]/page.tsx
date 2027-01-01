@@ -64,21 +64,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <article className="case-study max-w-none">
       <h1>{project.caseStudy.title}</h1>
-      <p>
-        {project.caseStudy.intro}
-        {project.caseStudy.sourceHref ? (
-          <>
-            <br />
-            <a
-              href={project.caseStudy.sourceHref}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {project.caseStudy.sourceLabel ?? "View source"} ↗
+      <p>{project.caseStudy.intro}</p>
+      {project.links?.length ? (
+        <div className="flex flex-wrap gap-4">
+          {project.links.map((link) => (
+            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.label} ↗
             </a>
-          </>
-        ) : null}
-      </p>
+          ))}
+        </div>
+      ) : null}
 
       <Image
         src={project.image}

@@ -7,28 +7,22 @@ import { motion } from "framer-motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { FadeInView } from "@/components/ui/fade-in-view";
 
-export type BlogPost = {
-  id: number;
-  url: string;
-  title: string;
-  description: string | null;
-  cover_image: string | null;
-  published_at: string;
-};
+import { fetchBlogPosts, readBlogCache, type BlogPost } from "@/lib/devto";
 
 type BlogSectionProps = {
   username: string;
   initialPosts?: BlogPost[];
 };
 
-const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+const EMPTY_POSTS: BlogPost[] = [];
 
 export default function BlogSection({
   username,
-  initialPosts = [],
+  initialPosts = EMPTY_POSTS,
 }: BlogSectionProps) {
-  const [posts, setPosts] = useState<BlogPost[]>(() => initialPosts);
+  const [posts, setPosts] = useState<BlogPost[]>(initialPosts);
   const [loading, setLoading] = useState(initialPosts.length === 0);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!username) {
@@ -36,84 +30,45 @@ export default function BlogSection({
       setLoading(false);
       return;
     }
-
-    const cacheKey = `devto:posts:${username}`;
-    const cacheTimeKey = `devto:posts:${username}:ts`;
-    const hasInitial = initialPosts.length > 0;
-
+    const cacheKey = `devto:posts:v2:${username}`;
     try {
-      const cached = localStorage.getItem(cacheKey);
-      const cachedAt = localStorage.getItem(cacheTimeKey);
-      if (cached && cachedAt) {
-        const age = Date.now() - Number(cachedAt);
-        if (!Number.isNaN(age) && age < CACHE_TTL_MS) {
-          const cachedPosts = JSON.parse(cached) as BlogPost[];
-          setPosts(cachedPosts);
-          setLoading(false);
-          return;
-        }
+      const cached = readBlogCache(localStorage.getItem(cacheKey));
+      if (cached !== null) {
+        setPosts(cached);
+        setLoading(false);
+        setFailed(false);
+        return;
       }
-    } catch (err) {
-      // Ignore cache read errors and continue with live fetch
-      if (typeof window !== "undefined") {
-        // eslint-disable-next-line no-console
-        console.warn("Blog cache read failed:", err);
-      }
+    } catch {
+      // Storage may be unavailable in private browsing.
     }
 
-    if (hasInitial) {
-      setLoading(false);
-      try {
-        localStorage.setItem(cacheKey, JSON.stringify(initialPosts));
-        localStorage.setItem(cacheTimeKey, Date.now().toString());
-      } catch (err) {
-        if (typeof window !== "undefined") {
-          // eslint-disable-next-line no-console
-          console.warn("Blog cache seed failed:", err);
-        }
-      }
-    }
-
+    setPosts(initialPosts);
+    setLoading(initialPosts.length === 0);
+    setFailed(false);
+    let cancelled = false;
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 4000);
-
     async function loadPosts() {
       try {
-        const response = await fetch(
-          `https://dev.to/api/articles?username=${username}`,
-          { signal: controller.signal }
-        );
-        if (!response.ok) {
-          return;
-        }
-        const articles = (await response.json()) as BlogPost[];
-        const filtered = articles
-          .filter((article) => article.cover_image)
-          .slice(0, 3);
-        setPosts(filtered);
+        const fresh = await fetchBlogPosts(username, controller.signal);
+        if (cancelled) return;
+        setPosts(fresh);
         try {
-          localStorage.setItem(cacheKey, JSON.stringify(filtered));
-          localStorage.setItem(cacheTimeKey, Date.now().toString());
-        } catch (err) {
-          // Ignore cache write errors (quota, privacy mode)
-          if (typeof window !== "undefined") {
-            // eslint-disable-next-line no-console
-            console.warn("Blog cache write failed:", err);
-          }
+          localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), posts: fresh }));
+        } catch {
+          // The current response remains available without storage.
         }
-      } catch (err) {
-        if ((err as Error)?.name !== "AbortError") {
-          // eslint-disable-next-line no-console
-          console.error("Failed to fetch blog posts:", err);
-        }
+      } catch {
+        if (!cancelled) setFailed(true);
       } finally {
         clearTimeout(timeout);
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }
-
-    loadPosts();
+    void loadPosts();
     return () => {
+      cancelled = true;
       clearTimeout(timeout);
       controller.abort();
     };
@@ -135,7 +90,9 @@ export default function BlogSection({
       ) : posts.length === 0 ? (
         <FadeInView>
           <p className="mt-6 text-sm text-ink/60">
-            No recent posts found. Follow me on DEV to catch updates.
+            {failed
+              ? "Posts are temporarily unavailable. Please visit DEV for updates."
+              : "No recent posts found. Follow me on DEV to catch updates."}
           </p>
         </FadeInView>
       ) : (

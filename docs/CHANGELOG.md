@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## Unreleased
+
+### Added
+
+- Link the homepage to the canonical profile and render configured project
+  and experience details.
+- Validate DEV posts and cache entries before rendering.
+
+### Changed
+
+- Centralize research profile links.
+- Audit dependencies in Quality and deployment workflows.
+
+### Fixed
+
+- Improve navigation, theme contrast, static visibility, case study typography,
+  contact recovery and image sizes.
+
 ## [1.1.0] - 2026-01-05
 
 ### ✨ Added

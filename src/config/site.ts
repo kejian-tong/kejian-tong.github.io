@@ -24,6 +24,15 @@ export const siteConfig = {
   entityTitle: "Kejian Tong - Software Engineer and AI Researcher",
   entityDescription:
     "Kejian Tong is a software engineer and AI researcher specializing in artificial intelligence, machine learning, deep learning, large language models, and natural language processing. He earned his Master of Science in Computer Science from Northeastern University.",
+  researchLinks: [
+    { label: "ResearchGate", href: "https://www.researchgate.net/profile/Kejian-Tong" },
+    { label: "ORCID", href: "https://orcid.org/0009-0002-5127-2711" },
+    { label: "IEEE", href: "https://ieeexplore.ieee.org/author/658338598189173" },
+    { label: "Semantic Scholar", href: "https://www.semanticscholar.org/author/Kejian-Tong/2368457510" },
+    { label: "arXiv", href: "https://arxiv.org/a/tong_k_1.html" },
+    { label: "TechRxiv", href: "https://www.techrxiv.org/users/934258" },
+    { label: "Wikidata", href: "https://www.wikidata.org/wiki/Q137643975" },
+  ] satisfies SocialLink[],
   socialLinks: [
     { label: "GitHub", href: "https://github.com/kejian-tong" },
     {

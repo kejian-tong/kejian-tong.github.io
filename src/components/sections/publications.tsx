@@ -1,5 +1,6 @@
 "use client";
 
+import { getSocialLink } from "@/config/site";
 import { publications } from "@/content/publications";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { FadeInView } from "@/components/ui/fade-in-view";
@@ -18,7 +19,7 @@ const Publications = () => {
 
       <div className="mt-4 flex justify-end">
         <a
-          href="https://scholar.google.com/citations?user=JUGvC_oAAAAJ&hl=en"
+          href={getSocialLink("Google Scholar")?.href}
           target="_blank"
           rel="noopener noreferrer"
           className="rounded-full border border-line/10 bg-ink/5 px-4 py-2 text-sm font-medium text-ink/90 transition hover:bg-ink/10"

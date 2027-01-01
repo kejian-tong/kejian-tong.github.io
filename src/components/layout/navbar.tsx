@@ -78,17 +78,17 @@ export default function Navbar() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-navigation/95 backdrop-blur-md">
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="text-lg font-semibold tracking-tight text-ink sm:text-xl"
+          className="whitespace-nowrap text-lg font-semibold tracking-tight text-ink sm:text-xl"
           onClick={() => setOpen(false)}
         >
           {personalData.name}
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
-          <nav aria-label="Main navigation" className="flex items-center gap-6 text-sm font-medium text-ink/70">
+        <div className="hidden items-center gap-4 lg:gap-8 md:flex">
+          <nav aria-label="Main navigation" className="flex items-center gap-3 text-sm font-medium text-ink/70 lg:gap-6">
             {homeSections.map((item) => (
               <Link
                 key={item.href}

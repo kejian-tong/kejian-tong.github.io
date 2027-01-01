@@ -8,8 +8,6 @@ export interface PersonalData {
   profileImage: string;
   email: string;
   location: string;
-  // Optional placeholder for future resume URL; keep empty when not in use.
-  resumeUrl?: string;
   devUsername: string;
   // Feature flag to control rendering of the Writing/Blog section without deleting code
   showBlog?: boolean;
@@ -23,11 +21,9 @@ export const personalData: PersonalData = {
   role: siteConfig.role,
   summary:
     "I'm a Software Engineer and AI Researcher specializing in backend architecture, distributed systems, artificial intelligence, and machine learning. I focus on building scalable, intelligent systems that power modern enterprise workflows and data-driven services.",
-  profileImage: "/profile.png",
+  profileImage: "/image/profile.webp",
   email: siteConfig.email,
   location: siteConfig.location,
-  // Add your resume URL here when you want to show it again (e.g., Google Drive or PDF link)
-  // resumeUrl: "",
   devUsername: siteConfig.devUsername,
   showBlog: false,
   socialLinks: [...siteConfig.socialLinks] satisfies SocialLink[],

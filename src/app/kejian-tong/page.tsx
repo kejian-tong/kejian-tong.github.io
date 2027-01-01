@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { educations } from "@/content/educations";
 import { experiences } from "@/content/experience";
 import {
   absoluteUrl,
@@ -8,9 +9,6 @@ import {
 } from "@/config/site";
 
 const entityUrl = absoluteUrl("/kejian-tong");
-const githubUrl = getSocialLink("GitHub")?.href;
-const linkedInUrl = getSocialLink("LinkedIn")?.href;
-const scholarUrl = getSocialLink("Google Scholar")?.href;
 
 export const metadata: Metadata = {
   title: {
@@ -72,18 +70,7 @@ export default function KejianTongPage() {
       "Distributed Systems",
       "Cloud Architecture",
     ],
-    sameAs: [
-      ...(githubUrl ? [githubUrl] : []),
-      ...(scholarUrl ? [scholarUrl] : []),
-      "https://www.researchgate.net/profile/Kejian-Tong",
-      ...(linkedInUrl ? [linkedInUrl] : []),
-      "https://orcid.org/0009-0002-5127-2711",
-      "https://ieeexplore.ieee.org/author/658338598189173",
-      "https://www.semanticscholar.org/author/Kejian-Tong/2368457510",
-      "https://arxiv.org/a/tong_k_1.html",
-      "https://www.techrxiv.org/users/934258",
-      "https://www.wikidata.org/wiki/Q137643975",
-    ],
+    sameAs: [...siteConfig.socialLinks, ...siteConfig.researchLinks].map((link) => link.href),
     image: absoluteUrl("/card.png"),
   };
 
@@ -146,7 +133,7 @@ export default function KejianTongPage() {
         </header>
 
         {/* Main content */}
-        <div className="prose prose-invert max-w-none space-y-8">
+        <div className="max-w-none space-y-8">
           {/* Biography */}
           <section>
             <p className="text-ink/70 leading-relaxed">
@@ -169,12 +156,9 @@ export default function KejianTongPage() {
               Education
             </h2>
             <ul className="space-y-2 text-ink/70">
-              <li className="flex items-start gap-2">
-                <span className="text-ink/70">–</span>
-                <span>
-                  Master of Science in Computer Science, Northeastern University
-                </span>
-              </li>
+              {educations.map((education) => (
+                <li key={education.id}>{education.title}, {education.organization}</li>
+              ))}
             </ul>
           </section>
 
@@ -231,50 +215,13 @@ export default function KejianTongPage() {
               Publications &amp; Research
             </h2>
             <ul className="space-y-2 text-ink/70">
-              <li className="flex items-start gap-2">
-                <span className="text-ink/70">–</span>
-                <a
-                  href="https://scholar.google.com/citations?user=JUGvC_oAAAAJ&hl=en"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-ink"
-                >
-                  Google Scholar
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-ink/70">–</span>
-                <a
-                  href="https://www.researchgate.net/profile/Kejian-Tong"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-ink"
-                >
-                  ResearchGate
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-ink/70">–</span>
-                <a
-                  href="https://orcid.org/0009-0002-5127-2711"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-ink"
-                >
-                  ORCID
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-ink/70">–</span>
-                <a
-                  href="https://arxiv.org/a/tong_k_1.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-ink"
-                >
-                  arXiv
-                </a>
-              </li>
+              {[getSocialLink("Google Scholar"), ...siteConfig.researchLinks].filter((link) => link !== undefined).map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className="transition hover:text-ink">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </section>
 
@@ -284,34 +231,14 @@ export default function KejianTongPage() {
               Professional Profiles
             </h2>
             <ul className="space-y-2 text-ink/70">
-              <li className="flex items-start gap-2">
-                <span className="text-ink/70">–</span>
-                <a
-                  href="https://www.linkedin.com/in/tongoliver/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-ink"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-ink/70">–</span>
-                <a
-                  href="https://github.com/kejian-tong"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="transition hover:text-ink"
-                >
-                  GitHub
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-ink/70">–</span>
-                <Link href="/" className="transition hover:text-ink">
-                  Personal Website
-                </Link>
-              </li>
+              {siteConfig.socialLinks.filter((link) => link.label !== "Google Scholar").map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className="transition hover:text-ink">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+              <li><Link href="/" className="transition hover:text-ink">Personal Website</Link></li>
             </ul>
           </section>
         </div>

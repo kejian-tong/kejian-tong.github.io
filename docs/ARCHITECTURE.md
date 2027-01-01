@@ -9,6 +9,7 @@ This repository is a static portfolio site. The architecture optimizes for stabl
 - `src/content/`: typed portfolio content that can change without touching rendering logic.
 - `src/config/`: canonical site configuration, URL helpers, and profile identity helpers.
 - `src/domain/`: shared content interfaces and domain shapes.
+- `src/lib/`: shared DEV response validation and cache handling.
 - `src/styles/`: global Tailwind and theme CSS.
 - `tests/e2e/`: Playwright checks for routes, metadata, sitemap, and high-level layout behavior.
 
@@ -18,6 +19,10 @@ This repository is a static portfolio site. The architecture optimizes for stabl
 - Project detail pages are generated through `/projects/[slug]` with `generateStaticParams`, preserving the existing public URLs.
 - `robots.ts` and `sitemap.ts` are explicitly static.
 - Images remain unoptimized in Next config because GitHub Pages has no Next image optimizer runtime.
+
+Files under `public/` have public URLs. Preserve existing paths and file
+contents unless an intentional retirement has been approved. The static asset
+tests check that legacy SVG files are exported and their URLs remain available.
 
 ## Content Model
 
