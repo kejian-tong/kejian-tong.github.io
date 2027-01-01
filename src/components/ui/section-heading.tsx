@@ -17,15 +17,15 @@ export function SectionHeading({
       }
     >
       {eyebrow ? (
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/60">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-ink/60">
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="mt-3 font-display text-3xl text-white sm:text-4xl">
+      <h2 className="mt-3 font-display text-3xl text-ink sm:text-4xl">
         {title}
       </h2>
       {description ? (
-        <p className="mt-4 text-base text-white/70">{description}</p>
+        <p className="mt-4 text-base text-ink/70">{description}</p>
       ) : null}
     </div>
   );

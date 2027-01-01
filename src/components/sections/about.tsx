@@ -10,13 +10,13 @@ export default function AboutSection() {
     <section id="about" className="relative mt-24 scroll-mt-24">
       <div className="mx-auto max-w-5xl">
         <FadeInView className="space-y-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/60">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink/60">
             About
           </p>
-          <h2 className="font-display text-3xl text-white sm:text-4xl">
+          <h2 className="font-display text-3xl text-ink sm:text-4xl">
             Software Engineer & AI Researcher
           </h2>
-          <div className="space-y-4 text-base leading-relaxed text-white/70">
+          <div className="space-y-4 text-base leading-relaxed text-ink/70">
             <p>
               I&apos;m a Software Engineer and AI Researcher specializing in
               backend architecture, distributed systems, artificial
@@ -41,15 +41,15 @@ export default function AboutSection() {
           </div>
           {personalData.technicalFocus &&
           personalData.technicalFocus.length > 0 ? (
-            <div className="rounded-3xl border border-white/10 bg-black/30 p-6 backdrop-blur">
-              <p className="text-xs font-semibold uppercase tracking-wide text-white/50">
+            <div className="rounded-3xl border border-line/10 bg-panel/30 p-6 backdrop-blur">
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">
                 Technical Focus
               </p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {personalData.technicalFocus.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-white/80"
+                    className="rounded-full border border-line/10 bg-ink/5 px-3 py-1 text-sm text-ink/80"
                   >
                     {tech}
                   </li>

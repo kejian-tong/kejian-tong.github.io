@@ -103,7 +103,7 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${inter.variable} ${sora.variable} font-sans text-white antialiased`}
+        className={`${inter.variable} ${sora.variable} font-sans text-ink antialiased`}
       >
         <Providers>
           <div className="flex min-h-screen flex-col">

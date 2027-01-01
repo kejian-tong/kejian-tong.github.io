@@ -15,26 +15,26 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/5 bg-gradient-to-b from-transparent via-white/5 to-white/10">
+    <footer className="border-t border-line/5 bg-gradient-to-b from-transparent via-ink/5 to-ink/10">
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 lg:px-8 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-white/75">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-ink/75">
             Let’s build something exceptional
           </p>
-          <p className="mt-3 text-2xl font-semibold text-white">
+          <p className="mt-3 text-2xl font-semibold text-ink">
             {personalData.name}
           </p>
-          <p className="mt-2 text-sm text-white/80">{personalData.role}</p>
+          <p className="mt-2 text-sm text-ink/80">{personalData.role}</p>
         </div>
 
-        <div className="flex flex-col gap-6 text-sm text-white/80 sm:flex-row sm:gap-12">
+        <div className="flex flex-col gap-6 text-sm text-ink/80 sm:flex-row sm:gap-12">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-white/70">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/70">
               Contact
             </p>
             <div className="space-y-2">
               <a
-                className="block transition hover:text-white"
+                className="block transition hover:text-ink"
                 href={`mailto:${contactsData.email}`}
               >
                 {contactsData.email}
@@ -43,7 +43,7 @@ export default function Footer() {
             </div>
           </div>
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-white/70">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink/70">
               Connect
             </p>
             <ul className="space-y-2">
@@ -53,7 +53,7 @@ export default function Footer() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="transition hover:text-white"
+                    className="transition hover:text-ink"
                   >
                     {item.label}
                   </Link>
@@ -63,8 +63,8 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-white/5 bg-black/30 py-4">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-white/70 sm:flex-row sm:px-6 lg:px-8">
+      <div className="border-t border-line/5 bg-panel/30 py-4">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 px-4 text-xs text-ink/70 sm:flex-row sm:px-6 lg:px-8">
           <p>
             © {year} {personalData.name}. Crafted with care.
           </p>

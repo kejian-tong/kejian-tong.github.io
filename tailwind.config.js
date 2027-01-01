@@ -16,6 +16,13 @@ module.exports = {
     },
     extend: {
       colors: {
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        panel: "rgb(var(--panel) / <alpha-value>)",
+        navigation: "rgb(var(--navigation) / <alpha-value>)",
+        action: "rgb(var(--action) / <alpha-value>)",
+        "action-foreground": "rgb(var(--action-foreground) / <alpha-value>)",
+        link: "rgb(var(--link) / <alpha-value>)",
         surface: {
           DEFAULT: "var(--color-surface)",
           light: "var(--color-surface-light)",

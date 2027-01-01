@@ -15,7 +15,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="h-10 w-10 rounded-full border border-white/10 bg-white/5" />
+      <div className="h-10 w-10 rounded-full border border-line/10 bg-ink/5" />
     );
   }
 
@@ -25,7 +25,7 @@ export function ThemeToggle() {
     <motion.button
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white transition hover:border-white/40 hover:bg-white/10"
+      className="flex h-10 w-10 items-center justify-center rounded-full border border-line/10 bg-ink/5 text-ink transition hover:border-line/40 hover:bg-ink/10"
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.95 }}

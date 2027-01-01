@@ -4,6 +4,13 @@
 
 :root {
   color-scheme: dark;
+  --ink: 248 250 252;
+  --line: 255 255 255;
+  --panel: 0 0 0;
+  --navigation: 0 0 0;
+  --action: 255 255 255;
+  --action-foreground: 15 23 42;
+  --link: 147 197 253;
   --color-surface: #050816;
   --color-surface-light: #0f172a;
   --color-highlight: #5eead4;
@@ -14,6 +21,13 @@
 
 .light {
   color-scheme: light;
+  --ink: 15 23 42;
+  --line: 51 65 85;
+  --panel: 255 255 255;
+  --navigation: 248 250 252;
+  --action: 15 23 42;
+  --action-foreground: 255 255 255;
+  --link: 29 78 216;
   --color-surface: #f8fafc;
   --color-surface-light: #ffffff;
   --color-highlight: #0ea5e9;
