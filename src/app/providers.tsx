@@ -1,5 +1,6 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
 import { ThemeProvider } from "next-themes";
 import type { ReactNode } from "react";
 import { ToastContainer } from "react-toastify";
@@ -17,7 +18,7 @@ export function Providers({ children }: ProvidersProps) {
       enableSystem
       disableTransitionOnChange
     >
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
       <ToastContainer
         position="top-right"
         newestOnTop

@@ -29,7 +29,7 @@ export function AnimatedBackground() {
 
   return (
     <div className="absolute inset-0 -z-10 overflow-hidden">
-      <motion.div
+      <motion.div data-motion=""
         className="absolute inset-[-20%] bg-[conic-gradient(from_90deg_at_50%_50%,rgba(94,234,212,0.2),rgba(124,58,237,0.24),rgba(14,165,233,0.18),rgba(94,234,212,0.2))] opacity-70 blur-3xl"
         animate={shouldReduceMotion ? undefined : { rotate: [0, 10, 0] }}
         transition={{
@@ -42,7 +42,7 @@ export function AnimatedBackground() {
       <div className="absolute inset-0 opacity-20">
         {!shouldReduceMotion
           ? particles.map((particle, i) => (
-              <motion.div
+              <motion.div data-motion=""
                 key={i}
                 className="absolute h-1 w-1 rounded-full bg-white"
                 style={{

@@ -13,8 +13,8 @@ export default function ExperienceSection() {
 
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {experiences.map((exp, index) => (
-          <FadeInView key={exp.id} delay={index * 0.1}>
-            <li className="rounded-2xl border border-line/10 bg-panel/30 p-5">
+          <li key={exp.id}>
+            <FadeInView delay={index * 0.1} className="h-full rounded-2xl border border-line/10 bg-panel/30 p-5">
               <p className="text-base font-semibold text-ink">
                 {exp.organization}
               </p>
@@ -22,8 +22,8 @@ export default function ExperienceSection() {
               {exp.location ? (
                 <p className="mt-1 text-xs text-ink/70">{exp.location}</p>
               ) : null}
-            </li>
-          </FadeInView>
+            </FadeInView>
+          </li>
         ))}
       </ul>
     </section>

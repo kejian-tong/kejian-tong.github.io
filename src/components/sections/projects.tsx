@@ -10,7 +10,7 @@ import { FadeInView } from "@/components/ui/fade-in-view";
 export default function ProjectsSection() {
   return (
     <section id="projects" className="scroll-mt-24">
-      <motion.div
+      <motion.div data-motion=""
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -25,7 +25,7 @@ export default function ProjectsSection() {
       {/* Use a clean 2x2 layout on larger screens */}
       <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
         {projectsData.map((project, index) => (
-          <motion.article
+          <motion.article data-motion=""
             key={project.id}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

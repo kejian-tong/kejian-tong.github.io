@@ -139,7 +139,7 @@ Deployment is handled by GitHub Actions:
 
 - `.github/workflows/deploy.yml` builds and publishes the static site to GitHub
   Pages on pushes to `main`.
-- `.github/workflows/quality.yml` runs local-quality equivalents for pull
+- `.github/workflows/quality.yml` runs local-quality equivalents for
   pull requests and manual runs.
 - GitHub Pages should be configured with
   **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
@@ -198,8 +198,10 @@ NEXT_PUBLIC_EMAILJS_TEMPLATE_ID
 NEXT_PUBLIC_EMAILJS_PUBLIC_KEY
 ```
 
-When those variables are absent or sending fails, the UI falls back to `mailto:`
-using the configured email address. Do not commit private API keys or secrets.
+When those variables are absent, the form opens a `mailto:` draft. If sending
+fails, the form retains the entries and offers a prefilled email draft link.
+The Quality workflow uses test-only EmailJS values and intercepts delivery in
+Playwright. The deploy workflow uses the configured repository values. Do not commit private API keys or secrets.
 
 ## Release Workflow
 

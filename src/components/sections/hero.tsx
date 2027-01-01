@@ -41,19 +41,19 @@ export default function HeroSection() {
       <AnimatedBackground />
 
       <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
-        <motion.div
+        <motion.div data-motion=""
           className="space-y-8"
           initial="hidden"
           animate="visible"
           variants={heroVariants}
         >
-          <motion.span
+          <motion.span data-motion=""
             className="inline-flex items-center gap-2 rounded-full border border-line/10 bg-ink/10 px-4 py-1 text-xs font-medium uppercase tracking-[0.2em] text-ink/70"
             variants={heroVariants}
           >
             Hello, I’m {personalData.name}
           </motion.span>
-          <motion.h1
+          <motion.h1 data-motion=""
             className="text-4xl font-semibold leading-tight text-ink sm:text-5xl lg:text-[3.3rem] lg:leading-[1.1]"
             variants={heroVariants}
           >
@@ -73,7 +73,7 @@ export default function HeroSection() {
           >
             {personalData.summary}
           </motion.p>
-          <motion.div
+          <motion.div data-motion=""
             className="flex flex-wrap items-center gap-3"
             variants={heroVariants}
           >
@@ -91,12 +91,12 @@ export default function HeroSection() {
               Start a conversation
             </Link>
           </motion.div>
-          <motion.ul
+          <motion.ul data-motion=""
             className="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3"
             variants={heroVariants}
           >
             {stats.map((stat, index) => (
-              <motion.li
+              <motion.li data-motion=""
                 key={stat.label}
                 custom={index + 2}
                 initial="hidden"
@@ -118,7 +118,7 @@ export default function HeroSection() {
           </motion.ul>
         </motion.div>
 
-        <motion.div
+        <motion.div data-motion=""
           className="relative flex justify-center"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}

@@ -18,6 +18,8 @@ export const projectsData: Project[] = [
     role: "Backend Engineer",
     slug: "twinder",
     image: "/image/crefin.jpg",
+    imageWidth: 1600,
+    imageHeight: 1067,
     github: "https://github.com/kejian-tong/DistributedSystemDatingApp",
     caseStudy: {
       title: "Twinder Microservice",
@@ -65,6 +67,8 @@ export const projectsData: Project[] = [
     role: "Full Stack Developer",
     slug: "job-board",
     image: "/image/travel.jpg",
+    imageWidth: 1600,
+    imageHeight: 1600,
     caseStudy: {
       title: "Job Board Platform",
       description:
@@ -102,6 +106,8 @@ export const projectsData: Project[] = [
     role: "Backend Engineer",
     slug: "discord-food-bot",
     image: "/image/real-estate.jpg",
+    imageWidth: 1600,
+    imageHeight: 1067,
     github: "https://github.com/kejian-tong/FoodDeliveryDiscordBot",
     caseStudy: {
       title: "Discord Food Delivery Bot",
@@ -137,6 +143,8 @@ export const projectsData: Project[] = [
     role: "Full Stack Developer",
     slug: "campsite-review",
     image: "/image/ayla.jpg",
+    imageWidth: 1600,
+    imageHeight: 1600,
     github: "https://github.com/kejian-tong/CampSite",
     caseStudy: {
       title: "Campsite Review Explorer",

@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
 import { projectsData } from "@/content/projects";
-import { absoluteUrl, siteConfig } from "@/config/site";
+import { absoluteUrl } from "@/config/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date(siteConfig.lastUpdated);
-
   const routes = [
     "/",
     "/kejian-tong",
@@ -16,6 +14,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return routes.map((path) => ({
     url: absoluteUrl(path),
-    lastModified,
   }));
 }
