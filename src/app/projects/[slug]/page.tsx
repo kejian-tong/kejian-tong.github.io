@@ -44,8 +44,8 @@ export async function generateMetadata({
       images: [
         {
           url: project.image,
-          width: 1200,
-          height: 700,
+          width: project.imageWidth,
+          height: project.imageHeight,
           alt: project.caseStudy.imageAlt,
         },
       ],
@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <article className="prose prose-invert max-w-none">
+    <article className="case-study max-w-none">
       <h1>{project.caseStudy.title}</h1>
       <p>
         {project.caseStudy.intro}
@@ -83,8 +83,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <Image
         src={project.image}
         alt={project.caseStudy.imageAlt}
-        width={1200}
-        height={700}
+        width={project.imageWidth}
+        height={project.imageHeight}
         className="rounded-md"
         priority
       />

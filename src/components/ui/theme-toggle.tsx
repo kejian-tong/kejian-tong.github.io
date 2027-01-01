@@ -22,7 +22,7 @@ export function ThemeToggle() {
   const isDark = resolvedTheme === "dark";
 
   return (
-    <motion.button
+    <motion.button data-motion=""
       type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       className="flex h-10 w-10 items-center justify-center rounded-full border border-line/10 bg-ink/5 text-ink transition hover:border-line/40 hover:bg-ink/10"
@@ -32,7 +32,7 @@ export function ThemeToggle() {
     >
       <AnimatePresence mode="wait">
         {isDark ? (
-          <motion.div
+          <motion.div data-motion=""
             key="sun"
             initial={{ rotate: -180, opacity: 0 }}
             animate={{ rotate: 0, opacity: 1 }}
@@ -42,7 +42,7 @@ export function ThemeToggle() {
             <BsSun className="h-5 w-5" />
           </motion.div>
         ) : (
-          <motion.div
+          <motion.div data-motion=""
             key="moon"
             initial={{ rotate: 180, opacity: 0 }}
             animate={{ rotate: 0, opacity: 1 }}

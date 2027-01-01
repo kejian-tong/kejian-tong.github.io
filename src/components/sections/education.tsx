@@ -19,7 +19,7 @@ export default function EducationSection() {
             .join(" · ");
 
           return (
-            <motion.li
+            <motion.li data-motion=""
               key={edu.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

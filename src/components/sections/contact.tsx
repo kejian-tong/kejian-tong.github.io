@@ -39,8 +39,16 @@ export default function ContactSection() {
     company: "",
   });
   const [submitting, setSubmitting] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
 
   const emailEnabled = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY);
+  const subject = encodeURIComponent(form.title.trim());
+  const body = encodeURIComponent(
+    `${form.message.trim()}
+
+From: ${form.name.trim()} <${form.email.trim()}>`
+  );
+  const mailtoHref = `mailto:${contactsData.email}?subject=${subject}&body=${body}`;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -72,13 +80,10 @@ export default function ContactSection() {
     }
     if (!emailEnabled) {
       toast.error("Email form isn't configured yet. Falling back to mailto.");
-      const subject = encodeURIComponent(trimmed.title);
-      const body = encodeURIComponent(
-        `${trimmed.message}\n\nFrom: ${trimmed.name} <${trimmed.email}>`,
-      );
-      window.location.href = `mailto:${contactsData.email}?subject=${subject}&body=${body}`;
+      window.location.href = mailtoHref;
       return;
     }
+    setSendFailed(false);
     setSubmitting(true);
     try {
       await emailjs.send(
@@ -97,6 +102,7 @@ export default function ContactSection() {
       toast.success("Thanks! Your message has been sent.");
       setForm({ name: "", email: "", title: "", message: "", company: "" });
     } catch (err: unknown) {
+      setSendFailed(true);
       // Improve diagnostics: surface common EmailJS errors
       const msg = getErrorMessage(err);
       if (msg.includes("origin") || msg.includes("Origin is not allowed")) {
@@ -227,15 +233,21 @@ export default function ContactSection() {
               >
                 {submitting ? "Sending…" : "Send message"}
               </button>
-              {!emailEnabled ? (
+              {!emailEnabled || sendFailed ? (
                 <a
-                  href={`mailto:${contactsData.email}`}
+                  href={mailtoHref}
                   className="text-sm text-ink/70 underline-offset-4 hover:text-ink hover:underline"
                 >
-                  Email me directly
+                  Open email draft
                 </a>
               ) : null}
             </div>
+            {sendFailed && (
+              <p role="alert" className="text-sm text-ink/80">
+                Your message could not be sent. Your entries are still here.
+                Try again or open the email draft.
+              </p>
+            )}
           </form>
 
           <div className="mt-6 flex items-center justify-center gap-4">

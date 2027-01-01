@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/card.png",
-        width: 1200,
-        height: 630,
+        width: 1682,
+        height: 722,
         alt: "Kejian Tong portfolio",
       },
     ],
@@ -96,6 +96,9 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <noscript>
+          <style dangerouslySetInnerHTML={{ __html: "[data-motion] { opacity: 1 !important; transform: none !important; }" }} />
+        </noscript>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}

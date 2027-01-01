@@ -31,9 +31,16 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Test-only values. Playwright intercepts all EmailJS requests.
+          NEXT_PUBLIC_EMAILJS_SERVICE_ID: test-service
+          NEXT_PUBLIC_EMAILJS_TEMPLATE_ID: test-template
+          NEXT_PUBLIC_EMAILJS_PUBLIC_KEY: test-key
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: Run Playwright smoke tests
         run: npm run test:e2e:built
+        env:
+          EXPECT_EMAILJS_TEST: "true"

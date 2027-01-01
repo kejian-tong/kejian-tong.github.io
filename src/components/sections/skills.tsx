@@ -9,7 +9,7 @@ import type { SkillGroup } from "@/domain/content";
 export default function SkillsSection() {
   return (
     <section id="skills" className="scroll-mt-24">
-      <motion.div
+      <motion.div data-motion=""
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -24,7 +24,7 @@ export default function SkillsSection() {
       </motion.div>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group: SkillGroup, index) => (
-          <motion.div
+          <motion.div data-motion=""
             key={group.title}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

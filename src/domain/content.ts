@@ -72,6 +72,8 @@ export interface Project {
   slug: string;
   links?: ProjectLink[];
   image: string;
+  imageWidth: number;
+  imageHeight: number;
   github?: string;
   caseStudy: ProjectCaseStudy;
 }
