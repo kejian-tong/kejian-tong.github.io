@@ -5,7 +5,6 @@ export interface PersonalData {
   name: string;
   role: string;
   summary: string;
-  profileImage: string;
   email: string;
   location: string;
   devUsername: string;
@@ -21,7 +20,6 @@ export const personalData: PersonalData = {
   role: siteConfig.role,
   summary:
     "I'm a Software Engineer and AI Researcher specializing in backend architecture, distributed systems, artificial intelligence, and machine learning. I focus on building scalable, intelligent systems that power modern enterprise workflows and data-driven services.",
-  profileImage: "/image/profile.webp",
   email: siteConfig.email,
   location: siteConfig.location,
   devUsername: siteConfig.devUsername,

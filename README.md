@@ -168,8 +168,6 @@ Prefer data/config edits over hard-coded page edits:
   entries.
 - `src/content/skills.ts` owns grouped skill taxonomy.
 
-The profile image is configured in `src/content/personal.ts`.
-
 The optional DEV section is disabled by default. Set `showBlog` to enable it.
 Builds use `src/content/devto-fallback.json` if DEV is unavailable. The browser
 refreshes posts and caches successful responses for one hour.

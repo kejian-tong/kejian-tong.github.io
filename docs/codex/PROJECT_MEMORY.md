@@ -7,6 +7,7 @@ Durable facts for future work on this repository.
 - Keep `src/content/personal.ts` and `src/content/contacts.ts` derived from `src/config/site.ts` instead of duplicating identity fields.
 - The deployed site must stay compatible with static export. Avoid runtime-only Next.js features.
 - The contact form uses optional EmailJS `NEXT_PUBLIC_EMAILJS_*` variables and must fall back to `mailto:` when they are absent.
+- The homepage must not display a personal portrait. Keep the Hero highlights card free of portrait images.
 - The canonical person/entity page is `/kejian-tong`; avoid duplicating Person JSON-LD on the home layout.
 - The repo uses Playwright smoke tests to protect route, metadata, robots, sitemap, and homepage behavior.
 - Project-level Codex guidance lives in `AGENTS.md`; repo-local reusable workflow guidance lives in `.agents/skills/static-portfolio-maintenance/SKILL.md`.
