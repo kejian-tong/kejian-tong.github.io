@@ -140,9 +140,11 @@ Deployment is handled by GitHub Actions:
 - `.github/workflows/deploy.yml` builds and publishes the static site to GitHub
   Pages on pushes to `main`.
 - `.github/workflows/quality.yml` runs local-quality equivalents for pull
-  requests and branch updates.
+  pull requests and manual runs.
 - GitHub Pages should be configured with
   **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
+
+Both workflows use Ubuntu 24.04 to keep Playwright browser dependency installation reproducible.
 
 After the deploy workflow completes, the production site is available at
 <https://kejian-tong.github.io/>.
