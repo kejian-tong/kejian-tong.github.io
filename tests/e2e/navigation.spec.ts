@@ -56,3 +56,15 @@ test("theme changes text color and persists across reloads", async ({ page }) =>
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
+
+test("tablet navigation keeps the brand on one line", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 800 });
+  await page.goto("/");
+  const brand = page.locator("header > div > a");
+  const dimensions = await brand.evaluate((element) => ({
+    height: element.getBoundingClientRect().height,
+    lineHeight: parseFloat(getComputedStyle(element).lineHeight),
+  }));
+  expect(dimensions.height).toBeLessThanOrEqual(dimensions.lineHeight + 1);
+  await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
+});
