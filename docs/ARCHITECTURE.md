@@ -20,6 +20,10 @@ This repository is a static portfolio site. The architecture optimizes for stabl
 - `robots.ts` and `sitemap.ts` are explicitly static.
 - Images remain unoptimized in Next config because GitHub Pages has no Next image optimizer runtime.
 
+Files under `public/` have public URLs. Preserve existing paths and file
+contents unless an intentional retirement has been approved. The static asset
+tests check that legacy SVG files are exported and their URLs remain available.
+
 ## Content Model
 
 `src/content/projects.ts` is the single source for project cards and case studies. Adding a project requires:

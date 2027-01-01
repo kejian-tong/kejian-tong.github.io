@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Centralize research profile links and remove unused legacy image assets.
+- Centralize research profile links.
 - Audit dependencies in Quality and deployment workflows.
 
 ### Fixed
