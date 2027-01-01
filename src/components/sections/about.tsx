@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { personalData } from "@/content/personal";
 import { FadeInView } from "@/components/ui/fade-in-view";
 
@@ -17,13 +18,7 @@ export default function AboutSection() {
             Software Engineer & AI Researcher
           </h2>
           <div className="space-y-4 text-base leading-relaxed text-ink/70">
-            <p>
-              I&apos;m a Software Engineer and AI Researcher specializing in
-              backend architecture, distributed systems, artificial
-              intelligence, and machine learning. I focus on building scalable,
-              intelligent systems that power modern enterprise workflows and
-              data-driven services.
-            </p>
+            <p>{personalData.summary}</p>
             <p>
               I earned my Master of Science in Computer Science from
               Northeastern University and have published peer-reviewed research
@@ -39,6 +34,9 @@ export default function AboutSection() {
               real-world problems.
             </p>
           </div>
+          <Link href="/kejian-tong" className="inline-flex text-link underline underline-offset-4">
+            View full profile
+          </Link>
           {personalData.technicalFocus &&
           personalData.technicalFocus.length > 0 ? (
             <div className="rounded-3xl border border-line/10 bg-panel/30 p-6 backdrop-blur">

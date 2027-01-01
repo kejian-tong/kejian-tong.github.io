@@ -20,7 +20,7 @@ export const projectsData: Project[] = [
     image: "/image/crefin.jpg",
     imageWidth: 1600,
     imageHeight: 1067,
-    github: "https://github.com/kejian-tong/DistributedSystemDatingApp",
+    links: [{ label: "Source on GitHub", href: "https://github.com/kejian-tong/DistributedSystemDatingApp", variant: "primary" }],
     caseStudy: {
       title: "Twinder Microservice",
       description:
@@ -28,8 +28,6 @@ export const projectsData: Project[] = [
       imageAlt: "Twinder microservice preview",
       intro:
         "Event-driven backend designed for traffic spikes and consistent latency across a social matching workload.",
-      sourceHref: "https://github.com/kejian-tong/DistributedSystemDatingApp",
-      sourceLabel: "View source on GitHub",
       highlights: [
         {
           label: "Scale",
@@ -108,7 +106,7 @@ export const projectsData: Project[] = [
     image: "/image/real-estate.jpg",
     imageWidth: 1600,
     imageHeight: 1067,
-    github: "https://github.com/kejian-tong/FoodDeliveryDiscordBot",
+    links: [{ label: "Source on GitHub", href: "https://github.com/kejian-tong/FoodDeliveryDiscordBot", variant: "primary" }],
     caseStudy: {
       title: "Discord Food Delivery Bot",
       description:
@@ -116,8 +114,6 @@ export const projectsData: Project[] = [
       imageAlt: "Discord food delivery bot preview",
       intro:
         "Conversational assistant on Discord for browsing restaurants and placing orders.",
-      sourceHref: "https://github.com/kejian-tong/FoodDeliveryDiscordBot",
-      sourceLabel: "View source on GitHub",
       highlights: [
         {
           label: "Platform",
@@ -145,7 +141,7 @@ export const projectsData: Project[] = [
     image: "/image/ayla.jpg",
     imageWidth: 1600,
     imageHeight: 1600,
-    github: "https://github.com/kejian-tong/CampSite",
+    links: [{ label: "Source on GitHub", href: "https://github.com/kejian-tong/CampSite", variant: "primary" }],
     caseStudy: {
       title: "Campsite Review Explorer",
       description:
@@ -153,8 +149,6 @@ export const projectsData: Project[] = [
       imageAlt: "Campsite review explorer preview",
       intro:
         "Community-powered campsite reviews with rich media uploads and an intuitive browsing experience.",
-      sourceHref: "https://github.com/kejian-tong/CampSite",
-      sourceLabel: "View source on GitHub",
       highlights: [
         {
           label: "Experience",

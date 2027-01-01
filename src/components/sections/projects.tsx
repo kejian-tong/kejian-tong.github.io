@@ -47,18 +47,9 @@ export default function ProjectsSection() {
             <div className="space-y-3 p-5">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-lg font-semibold text-ink">
-                  {project.github ? (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="transition hover:text-ink underline-offset-4 hover:underline"
-                    >
-                      {project.title}
-                    </a>
-                  ) : (
-                    project.title
-                  )}
+                  <Link href={`/projects/${project.slug}`} className="underline-offset-4 hover:underline">
+                    {project.title}
+                  </Link>
                 </h3>
                 <span className="rounded-full border border-line/10 bg-ink/5 px-2.5 py-1 text-xs text-ink/70">
                   {project.role}
@@ -77,16 +68,16 @@ export default function ProjectsSection() {
                   </li>
                 ))}
               </ul>
-              <div className="pt-2">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-ink transition hover:text-ink"
-                >
-                  Case study
-                  <span className="transition group-hover:translate-x-0.5">
-                    →
-                  </span>
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Link href={`/projects/${project.slug}`} className="text-sm font-semibold text-link hover:underline">
+                  Case study →
                 </Link>
+                {project.links?.map((link) => (
+                  <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer"
+                    className={link.variant === "primary" ? "text-sm font-semibold text-link hover:underline" : "text-sm text-ink/70 hover:underline"}>
+                    {link.label} ↗
+                  </a>
+                ))}
               </div>
             </div>
           </motion.article>

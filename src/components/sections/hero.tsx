@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { personalData } from "@/content/personal";
 import { contactsData } from "@/content/contacts";
@@ -90,6 +91,11 @@ export default function HeroSection() {
             >
               Start a conversation
             </Link>
+            {personalData.resumeUrl && (
+              <a href={personalData.resumeUrl} className="rounded-full border border-line/30 px-6 py-3 text-sm font-semibold text-ink hover:underline">
+                View resume
+              </a>
+            )}
           </motion.div>
           <motion.ul data-motion=""
             className="grid gap-4 pt-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -124,16 +130,25 @@ export default function HeroSection() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <div className="relative h-80 w-80 overflow-hidden rounded-[2.5rem] border border-line/10 bg-gradient-to-br from-blue-500/20 via-purple-500/10 to-slate-900/40 shadow-2xl shadow-blue-500/10">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_var(--tw-gradient-stops))] from-ink/10 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-panel/60 p-4 backdrop-blur">
+          <div className="w-full max-w-xs overflow-hidden rounded-[2rem] border border-line/10 bg-panel/60 shadow-2xl shadow-blue-500/10">
+            <div className="relative h-64">
+              <Image
+                src={personalData.profileImage}
+                alt={`Portrait of ${personalData.name}`}
+                fill
+                sizes="320px"
+                priority
+                className="object-cover object-[50%_25%]"
+              />
+            </div>
+            <div className="border-t border-line/10 p-4">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/70">
                 Highlights
               </p>
-              <ul className="mt-2 space-y-1 text-sm text-ink/70">
+              <ul className="mt-2 space-y-1 text-sm text-ink/80">
                 {personalData.highlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-2">
-                    <span className="mt-[6px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-teal-300" />
+                    <span className="mt-[6px] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-teal-500" />
                     <span>{highlight}</span>
                   </li>
                 ))}

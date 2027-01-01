@@ -19,8 +19,13 @@ export default function ExperienceSection() {
                 {exp.organization}
               </p>
               <p className="mt-1 text-sm text-ink/70">{exp.title}</p>
-              {exp.location ? (
-                <p className="mt-1 text-xs text-ink/70">{exp.location}</p>
+              {[exp.period, exp.location].filter(Boolean).length > 0 && (
+                <p className="mt-1 text-xs text-ink/70">{[exp.period, exp.location].filter(Boolean).join(" · ")}</p>
+              )}
+              {exp.bullets?.length ? (
+                <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink/70">
+                  {exp.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+                </ul>
               ) : null}
             </FadeInView>
           </li>

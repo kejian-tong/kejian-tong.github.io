@@ -9,6 +9,7 @@ This repository is a static portfolio site. The architecture optimizes for stabl
 - `src/content/`: typed portfolio content that can change without touching rendering logic.
 - `src/config/`: canonical site configuration, URL helpers, and profile identity helpers.
 - `src/domain/`: shared content interfaces and domain shapes.
+- `src/lib/`: shared DEV response validation and cache handling.
 - `src/styles/`: global Tailwind and theme CSS.
 - `tests/e2e/`: Playwright checks for routes, metadata, sitemap, and high-level layout behavior.
 

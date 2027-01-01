@@ -56,8 +56,6 @@ export interface ProjectCaseStudy {
   description: string;
   imageAlt: string;
   intro: string;
-  sourceHref?: string;
-  sourceLabel?: string;
   highlights: ProjectHighlight[];
   sections?: ProjectSection[];
   notes?: string;
@@ -74,6 +72,5 @@ export interface Project {
   image: string;
   imageWidth: number;
   imageHeight: number;
-  github?: string;
   caseStudy: ProjectCaseStudy;
 }
